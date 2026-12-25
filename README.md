@@ -1,16 +1,26 @@
 # RoadDamageAI
 
 Détection automatique de dommages routiers avec un modèle YOLOv8n entraîné sur
-RDD2022.
+RDD2022, intégré dans une application mobile Flutter.
+
+## Structure du dépôt
+
+| Dossier                | Contenu                                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| [`reports/`](reports/) | Rapports du projet (PDF)                                     |
+| [`UI/`](UI/)           | Application mobile Flutter (branche `UI`)                    |
+| [`model/`](model/)     | Entraînement et test du modèle YOLOv8n (branche `model`)     |
+
+`UI/` et `model/` regroupent le code de l'application et du modèle (issus à l'origine des branches du même nom).
 
 ## État du projet
 
-Ce modèle n'est **pas la version finale**. Ce n'est pas non plus le premier
+Le modèle n'est **pas la version finale**. Ce n'est pas non plus le premier
 modèle entraîné : les premiers essais utilisaient des datasets plus petits et
 moins de classes (par exemple les nids-de-poule uniquement). Il s'agit du modèle
 **le plus abouti à ce jour**, avec le plus grand nombre de classes et un dataset
 beaucoup plus volumineux (RDD2022). Il sera amélioré par la suite et intégré
-dans une application Flutter.
+dans l'application Flutter.
 
 ## Classes détectées
 
@@ -26,18 +36,19 @@ RDD2022 : _A multi-national image dataset for automatic Road Damage Detection_
 (https://arxiv.org/abs/2209.08538). Le dataset n'est pas inclus dans ce dépôt en
 raison de sa taille.
 
-## Tester le modèle
+## Démarrage rapide
 
-```powershell
-pip install ultralytics
-python test.py
-```
+- Tester le modèle :
+  ```powershell
+  cd model
+  pip install ultralytics
+  python test.py
+  ```
+- Lancer l'application :
+  ```powershell
+  cd UI/app
+  flutter pub get
+  flutter run
+  ```
 
-Le script charge `models/best.pt` et analyse les images placées dans
-`exemples/`. Les résultats annotés sont enregistrés par Ultralytics dans
-`runs/detect/predict/`.
-
-## Résultats
-
-Les courbes d'entraînement et la matrice de confusion sont disponibles dans
-`results/`.
+Voir le README de chaque dossier pour plus de détails.
